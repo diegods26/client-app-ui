@@ -1,0 +1,368 @@
+// Variáveis de cores
+$primary-green: #198754;
+$primary-dark: #1d3557;
+$light-gray: #f8f9fa;
+$success-color: #198754;
+$danger-color: #dc3545;
+
+// Container Principal
+.cadastro-container {
+  min-height: 100vh;
+  background-color: $light-gray;
+}
+
+// Header
+.cadastro-header {
+  background: linear-gradient(135deg, $primary-green 0%, darken($primary-green, 15%) 100%);
+  padding: 4rem 0;
+  color: white;
+  box-shadow: 0 4px 15px rgba(25, 135, 84, 0.2);
+  margin-bottom: 3rem;
+
+  h1 {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    animation: slideInDown 0.6s ease-out;
+  }
+
+  p {
+    font-size: 1.05rem;
+    animation: slideInUp 0.6s ease-out 0.2s both;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Form Section
+.cadastro-form-section {
+  padding: 2rem 0 4rem;
+
+  .form-card {
+    background: white;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    border: none;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+
+    &:hover {
+      box-shadow: 0 15px 40px rgba(25, 135, 84, 0.15) !important;
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Form Header
+.form-header {
+  border-bottom: 2px solid $primary-green;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+
+  h2 {
+    color: $primary-dark;
+  }
+}
+
+// Form Group
+.form-group {
+  label {
+    color: $primary-dark;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+
+    i {
+      font-size: 1.1rem;
+    }
+  }
+
+  .form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+
+    &:focus {
+      border-color: $primary-green;
+      background-color: white;
+      box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+      outline: none;
+    }
+
+    &:hover:not(:focus) {
+      border-color: $primary-green;
+      background-color: #f5f5f5;
+    }
+
+    &.is-invalid {
+      border-color: $danger-color;
+      background-color: rgba($danger-color, 0.05);
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba($danger-color, 0.15);
+      }
+    }
+  }
+}
+
+// Validation Messages
+.invalid-feedback {
+  color: $danger-color;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+
+  small {
+    display: block;
+    margin-top: 0.25rem;
+  }
+}
+
+// Checkbox
+.form-check {
+  margin-top: 1.5rem;
+  padding-left: 0;
+
+  .form-check-input {
+    margin-right: 0.75rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:checked {
+      background-color: $primary-green;
+      border-color: $primary-green;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+    }
+
+    &.is-invalid {
+      border-color: $danger-color;
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+
+  .form-check-label {
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0;
+    color: $primary-dark;
+    font-size: 0.95rem;
+
+    a {
+      text-decoration: underline;
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// Buttons
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+
+  &.btn-success {
+    background-color: $primary-green;
+    border-color: $primary-green;
+
+    &:hover:not(:disabled) {
+      background-color: darken($primary-green, 10%);
+      border-color: darken($primary-green, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
+    }
+
+    &:disabled {
+      background-color: #ccc;
+      border-color: #ccc;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+
+  &.btn-outline-secondary {
+    color: $primary-dark;
+    border-color: #d0d0d0;
+
+    &:hover {
+      background-color: #f0f0f0;
+      border-color: #b0b0b0;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Link para Login
+.text-center p a {
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Alert Messages
+.alert {
+  border-radius: 8px;
+  border: none;
+  animation: slideInUp 0.4s ease-out;
+
+  &.alert-success {
+    background-color: rgba($primary-green, 0.1);
+    color: darken($primary-green, 20%);
+    border-left: 4px solid $primary-green;
+  }
+
+  &.alert-danger {
+    background-color: rgba($danger-color, 0.1);
+    color: darken($danger-color, 20%);
+    border-left: 4px solid $danger-color;
+  }
+
+  .btn-close {
+    filter: brightness(0.5);
+
+    &:hover {
+      filter: brightness(0.8);
+    }
+  }
+}
+
+// Info Section
+.info-section {
+  background-color: $light-gray;
+  padding: 4rem 0;
+  border-top: 2px solid #e0e0e0;
+
+  .info-item {
+    padding: 2rem 1rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+      .info-icon {
+        transform: scale(1.1) rotate(-5deg);
+        background-color: rgba($primary-green, 0.1);
+      }
+    }
+
+    .info-icon {
+      font-size: 3rem;
+      color: $primary-green;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    h5 {
+      color: $primary-dark;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .cadastro-header {
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 1.75rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+
+  .cadastro-form-section {
+    padding: 1rem 0 2rem;
+
+    .form-card {
+      padding: 2rem 1rem;
+    }
+  }
+
+  .form-group {
+    .form-control {
+      font-size: 16px; // Previne zoom no mobile
+    }
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .info-section {
+    padding: 2rem 0;
+
+    .info-item {
+      padding: 1.5rem 0.5rem;
+
+      .info-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+<div class="cadastro-container">
+  <!-- Header Section -->
+  <div class="cadastro-header">
+    <div class="container">
+      <h1 class="display-5 fw-bold text-white mb-2">
+        <i class="bi bi-person-plus me-2"></i>Cadastro de Usuário
+      </h1>
+      <p class="lead text-white opacity-75">
+        Crie sua conta na AgroTech Solutions e acesse nossos serviços
+      </p>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <div class="cadastro-form-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+          <div class="form-card shadow-lg">
+            <div class="form-header mb-4">
+              <h2 class="h4 fw-bold text-dark mb-1">Preencha seus dados</h2>
+              <p class="text-muted small">Todos os campos são obrigatórios</p>
+            </div>
+
+            <form [formGroup]="formulario" (ngSubmit)="onSubmit()">
+              <!-- Nome -->
+              <div class="form-group mb-4">
+                <label for="nome" class="form-label fw-600">
+                  <i class="bi bi-person-fill text-success me-2"></i>Nome Completo
+                </label>
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="nome"
+                  formControlName="nome"
+                  placeholder="Digite seu nome completo"
+                  [class.is-invalid]="isCampoInvalido('nome')"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isCampoInvalido('nome')">
+                  <small *ngIf="formulario.get('nome')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle me-1"></i>Nome é obrigatório
+                  </small>
+                  <small *ngIf="formulario.get('nome')?.errors?.['minlength']">
+                    <i class="bi bi-exclamation-circle me-1"></i>Nome deve ter pelo menos 3 caracteres
+                  </small>
+                </div>
+              </div>
+
+              <!-- CPF -->
+              <div class="form-group mb-4">
+                <label for="cpf" class="form-label fw-600">
+                  <i class="bi bi-credit-card text-success me-2"></i>CPF
+                </label>
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="cpf"
+                  formControlName="cpf"
+                  placeholder="000.000.000-00"
+                  maxlength="14"
+                  (input)="formatarCPF($event)"
+                  [class.is-invalid]="isCampoInvalido('cpf')"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isCampoInvalido('cpf')">
+                  <small *ngIf="formulario.get('cpf')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle me-1"></i>CPF é obrigatório
+                  </small>
+                  <small *ngIf="formulario.get('cpf')?.errors?.['pattern']">
+                    <i class="bi bi-exclamation-circle me-1"></i>CPF inválido (use formato: 000.000.000-00)
+                  </small>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group mb-4">
+                <label for="email" class="form-label fw-600">
+                  <i class="bi bi-envelope-fill text-success me-2"></i>Email
+                </label>
+                <input
+                  type="email"
+                  class="form-control form-control-lg"
+                  id="email"
+                  formControlName="email"
+                  placeholder="seu.email@example.com"
+                  [class.is-invalid]="isCampoInvalido('email')"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isCampoInvalido('email')">
+                  <small *ngIf="formulario.get('email')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle me-1"></i>Email é obrigatório
+                  </small>
+                  <small *ngIf="formulario.get('email')?.errors?.['email']">
+                    <i class="bi bi-exclamation-circle me-1"></i>Email inválido
+                  </small>
+                </div>
+              </div>
+
+              <!-- Terms and Conditions -->
+              <div class="form-check mb-4">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="termos"
+                  formControlName="termos"
+                  [class.is-invalid]="isCampoInvalido('termos')"
+                />
+                <label class="form-check-label" for="termos">
+                  Aceito os <a href="#" class="text-success fw-bold">termos e condições</a>
+                </label>
+                <div class="invalid-feedback d-block" *ngIf="isCampoInvalido('termos')">
+                  <small>
+                    <i class="bi bi-exclamation-circle me-1"></i>Você deve aceitar os termos
+                  </small>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="d-grid gap-2 d-md-flex">
+                <button
+                  type="submit"
+                  class="btn btn-success btn-lg flex-grow-1"
+                  [disabled]="formulario.invalid"
+                >
+                  <i class="bi bi-check-circle me-2"></i>Cadastrar
+                </button>
+                <button type="reset" class="btn btn-outline-secondary btn-lg flex-grow-1">
+                  <i class="bi bi-arrow-clockwise me-2"></i>Limpar
+                </button>
+              </div>
+
+              <!-- Link para Login -->
+              <div class="text-center mt-4">
+                <p class="text-muted">
+                  Já possui conta?
+                  <a href="#" class="text-success fw-bold text-decoration-none">Faça login</a>
+                </p>
+              </div>
+            </form>
+
+            <!-- Success Message -->
+            <div
+              class="alert alert-success alert-dismissible fade show mt-4"
+              role="alert"
+              *ngIf="mensagemSucesso"
+            >
+              <i class="bi bi-check-circle me-2"></i>
+              <strong>Sucesso!</strong> Cadastro realizado com sucesso.
+              <button
+                type="button"
+                class="btn-close"
+                (click)="mensagemSucesso = false"
+              ></button>
+            </div>
+
+            <!-- Error Message -->
+            <div
+              class="alert alert-danger alert-dismissible fade show mt-4"
+              role="alert"
+              *ngIf="mensagemErro"
+            >
+              <i class="bi bi-exclamation-circle me-2"></i>
+              <strong>Erro!</strong> {{ mensagemErro }}
+              <button type="button" class="btn-close" (click)="mensagemErro = ''"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Section -->
+  <section class="info-section py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <div class="info-item">
+            <div class="info-icon mb-3">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Dados Seguros</h5>
+            <p class="text-muted">Suas informações são protegidas com criptografia de ponta</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="info-item">
+            <div class="info-icon mb-3">
+              <i class="bi bi-lightning-fill"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Acesso Imediato</h5>
+            <p class="text-muted">Comece a usar nossos serviços logo após o cadastro</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="info-item">
+            <div class="info-icon mb-3">
+              <i class="bi bi-headset"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Suporte 24/7</h5>
+            <p class="text-muted">Nossa equipe está sempre disponível para ajudar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
