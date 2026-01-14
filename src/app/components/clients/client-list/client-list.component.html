@@ -1,0 +1,142 @@
+<div class="client-list-container">
+  <!-- Header Section -->
+  <div class="list-header">
+    <div class="container">
+      <h1 class="display-5 fw-bold text-white mb-2">
+        <i class="bi bi-people me-2"></i>Lista de Clientes
+      </h1>
+      <p class="lead text-white opacity-75">
+        Visualize todos os clientes cadastrados no sistema
+      </p>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="list-content-section">
+    <div class="container">
+      <!-- Mensagem de Erro -->
+      <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="erro">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>Erro!</strong> {{ erro }}
+        <button type="button" class="btn-close" (click)="erro = ''"></button>
+      </div>
+
+      <!-- Carregando -->
+      <div class="text-center py-5" *ngIf="carregando">
+        <div class="spinner-border text-success me-2" role="status">
+          <span class="visually-hidden">Carregando...</span>
+        </div>
+        <span class="text-muted ms-2">Carregando clientes...</span>
+      </div>
+
+      <!-- Tabela de Clientes -->
+      <div class="table-wrapper" *ngIf="!carregando && clientes.length > 0">
+        <div class="table-header mb-3">
+          <h2 class="h5 fw-bold text-dark mb-0">
+            <i class="bi bi-table text-success me-2"></i>Total de Clientes: {{ clientes.length }}
+          </h2>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover table-striped mb-0">
+            <thead>
+              <tr class="table-header-row">
+                <th scope="col" class="text-start">
+                  <i class="bi bi-hash me-2"></i>ID
+                </th>
+                <th scope="col" class="text-start">
+                  <i class="bi bi-person-fill me-2"></i>Nome
+                </th>
+                <th scope="col" class="text-start">
+                  <i class="bi bi-credit-card me-2"></i>CPF
+                </th>
+                <th scope="col" class="text-start">
+                  <i class="bi bi-envelope me-2"></i>Email
+                </th>
+                <th scope="col" class="text-start">
+                  <i class="bi bi-calendar-event me-2"></i>Data de Cadastro
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cliente of clientesPaginados" class="table-row">
+                <td class="fw-semibold text-success">{{ cliente.id }}</td>
+                <td class="fw-500">{{ cliente.name }}</td>
+                <td>{{ cliente.cpf }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ formatarData(cliente.createdDate) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mensagem de Vazio -->
+      <div class="empty-state" *ngIf="!carregando && clientes.length === 0">
+        <div class="empty-state-icon">
+          <i class="bi bi-inbox"></i>
+        </div>
+        <h3 class="fw-bold text-dark mb-2">Nenhum Cliente Encontrado</h3>
+        <p class="text-muted mb-4">Não há clientes cadastrados no sistema no momento.</p>
+      </div>
+
+      <!-- Paginação -->
+      <nav aria-label="Navegação de página" *ngIf="!carregando && clientes.length > 0" class="mt-4">
+        <ul class="pagination justify-content-center pagination-custom">
+          <!-- Botão Anterior -->
+          <li class="page-item" [class.disabled]="paginaAtual === 1">
+            <button
+              class="page-link"
+              (click)="paginaAnterior()"
+              [disabled]="paginaAtual === 1"
+              aria-label="Página anterior"
+            >
+              <i class="bi bi-chevron-left me-1"></i>Anterior
+            </button>
+          </li>
+
+          <!-- Números de Páginas -->
+          <li
+            *ngFor="let pagina of obterNumeroPaginas()"
+            class="page-item"
+            [class.active]="pagina === paginaAtual"
+          >
+            <button
+              class="page-link"
+              (click)="irParaPagina(pagina)"
+              [attr.aria-label]="'Página ' + pagina"
+            >
+              {{ pagina }}
+            </button>
+          </li>
+
+          <!-- Botão Próximo -->
+          <li class="page-item" [class.disabled]="paginaAtual === totalPaginas">
+            <button
+              class="page-link"
+              (click)="proximaPagina()"
+              [disabled]="paginaAtual === totalPaginas"
+              aria-label="Próxima página"
+            >
+              Próximo<i class="bi bi-chevron-right ms-1"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Informações de Paginação -->
+      <div class="pagination-info text-center mt-3 text-muted" *ngIf="!carregando && clientes.length > 0">
+        <small>
+          Exibindo
+          <strong>{{ (paginaAtual - 1) * itensPorPagina + 1 }}</strong>
+          a
+          <strong>{{ paginaAtual === totalPaginas ? clientes.length : paginaAtual * itensPorPagina }}</strong>
+          de
+          <strong>{{ clientes.length }}</strong>
+          clientes
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+

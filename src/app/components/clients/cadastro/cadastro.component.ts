@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CommonModule, formatDate } from '@angular/common';
 import { ClientsService } from '../../../services/clients.service';
 import { Client } from '../../../models/add-client';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro',
@@ -16,7 +17,9 @@ export class CadastroComponent implements OnInit {
   mensagemErro = '';
   client!: Client;
 
-  constructor(private fb: FormBuilder, private clientService: ClientsService) {}
+  constructor(private fb: FormBuilder,
+              private clientService: ClientsService,
+              private router: Router) {}
 
   ngOnInit(): void {
     this.inicializarFormulario();
@@ -50,14 +53,15 @@ export class CadastroComponent implements OnInit {
   }
 
   onSubmit(): void {
-    debugger
     if (this.formulario.valid) {
       this.getClientFormValue();
       this.clientService.addClient(this.client).subscribe({
         next: () => {
           this.setSuccessMessage();
         },
-        error: (error) => { this.setErrorMessage(error.error?.message); }
+        error: (error) => {
+          this.setErrorMessage(error.error?.message);
+        }
       })
     }
   }
@@ -87,7 +91,9 @@ export class CadastroComponent implements OnInit {
     this.formulario.reset();
     setTimeout(() => {
       this.mensagemSucesso = false;
-    }, 2000);
+      this.router.navigateByUrl('/home');
+    }, 3000);
   }
+
 }
 

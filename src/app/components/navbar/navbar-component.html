@@ -12,6 +12,24 @@
       <!-- Spacer -->
       <div class="ms-auto"></div>
 
+      <!-- Login Button -->
+       <div class="dropdown">
+         <button type="button" class="btn btn-cadastro dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+           <span class="btn-text">Admin Menu</span>
+         </button>
+         <ul class="dropdown-menu">
+          <li><a class="dropdown-item" routerLink="/admin/clients-list">Listar Clientes</a></li>
+          <li><a class="dropdown-item" href="#">Another action</a></li>
+          <li><a class="dropdown-item" href="#">Something else here</a></li>
+        </ul>
+       </div>
+
+      <!-- Login Button -->
+      <button type="button" class="btn btn-cadastro">
+        <i class="bi bi-box-arrow-in-right me-2"></i>
+        <span class="btn-text" routerLink="/cadastro/adicionar-usuario">Entrar</span>
+      </button>
+
       <!-- Cadastro Button -->
       <button type="button" class="btn btn-cadastro">
         <i class="bi bi-person-plus me-2"></i>
